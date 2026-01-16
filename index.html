@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        let computerScore = 0;
+        let humanScore = 0;
+
+        playGame();
+
+        // main game function
+        function playGame() {
+
+            console.log("Game commenced.")
+            
+            for (roundsPlayed = 1; roundsPlayed <= 5; roundsPlayed++) {
+                // play round
+                console.log("ROUND " + roundsPlayed)
+
+                // get computer choice
+                let computerChoice = getComputerChoice();
+                console.log("computer choice = " + computerChoice);
+
+                // convert computer choice to a number
+                let updatedComputerChoice = numberifiedChoice(computerChoice);
+                console.log("numberified computer choice = " + updatedComputerChoice);
+
+                // get human choice
+                let humanChoice = getHumanChoice();
+                console.log("human choice = " + humanChoice);
+
+                // convert human choice to a number
+                let updatedHumanChoice = numberifiedChoice(humanChoice);
+                console.log("numberified human choice = " + updatedHumanChoice);
+
+                // compare choices
+                let result = choiceVchoice(updatedComputerChoice, updatedHumanChoice);
+
+                scoreTracker(result);
+                console.log('Computer Score: ' + computerScore);
+                console.log('Human Score: ' + humanScore);
+
+            }
+
+            console.log("Game")
+        
+        }
+
+        function getComputerChoice() {
+            let choice = Math.floor(Math.random()*3) + 1;
+            if (choice == 1) {
+                return "rock";
+            } else if (choice == 2) {
+                return "paper";
+            } else {
+                return "scissors"
+            }
+        }
+
+        function getHumanChoice() {
+            let choice = prompt("scissors, paper, or rock?");
+            console.log(choice);
+            return choice;
+        }
+
+        function numberifiedChoice(choice) {
+            let x = choice.toLowerCase();
+            let choiceAsNumber;
+            if (x == 'rock') {
+                choiceAsNumber = 1;
+            } else if (x == 'paper') {
+                choiceAsNumber = 2;
+            } else if (x == 'scissors') {
+                choiceAsNumber = 3;
+            }
+            return choiceAsNumber
+        }
+
+        function choiceVchoice(computerChoice, humanChoice) {
+            // 0 means tie
+            // 1 means computer wins
+            // 2 means human wins
+
+
+            if (computerChoice == humanChoice) {
+                console.log("result is a tie");
+                return 0;
+            } else if (computerChoice == humanChoice + 1) {
+                console.log("computer wins");
+                return 1;
+            } else if (computerChoice == 1 && humanChoice == 3) {
+                console.log("computer wins");
+                return 1;
+            } else if (computerChoice == humanChoice - 1) {
+                console.log("human wins");
+                return 2;
+            } else if (humanChoice == 1 && computerChoice == 3) {
+                console.log("human wins");
+                return 2;
+            }
+        }
+
+        function scoreTracker(result) {
+            if (result == 0) {
+                console.log("Tie");
+            } else if (result == 1) {
+                console.log("Computer Wins +1")
+                computerScore += 1;
+            } else if (result == 2) {
+                console.log("Human Wins +1");
+                humanScore += 1;
+            }
+        }
+        
+    </script>
+</body>
+    <p>rock paper scissors game</p>
+</html>
