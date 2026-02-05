@@ -4,52 +4,181 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        button,
+        span {
+            max-width: 200px;
+            max-height: 100px;
+            border: solid black 1px;
+            background-color: whitesmoke;
+            padding: 5px;
+            border-radius: 5px;
+        }
+    
+    </style>
 </head>
 <body>
+    <h3>YOU V. COMPUTER</h3>
+    <h3>in a game of</h3>
+    <h3>ROCK, PAPER, SCISSORS</h3>
+    <p>Each game is the best of 5 rounds.</p>
+    <p>When you select an option, the computer randomly selects one too.</p>
+    <p>Let the games commence!</p>
+    <div style="margin-bottom:50px"></div>
+    <h3 id="matchesPlayed"></h3>
+    <h3 id="roundsPlayed"></h3>
+    <p>Your Selection</p>
+    <button id="selectRockButton" class="humanBrick">rock</button>
+    <button id="selectPaperButton" class="humanBrick">paper</button>
+    <button id="selectScissorsButton" class="humanBrick">scissors</button>
+    <p>The Computer's Selection</p>
+    <span id="computerChoosesRock" class="computerBrick">rock</span>
+    <span id="computerChoosesPaper" class="computerBrick">paper</span>
+    <span id="computerChoosesScissors" class="computerBrick">scissors</span>
+    <div style="margin-bottom:20px"></div>
+    <p id="roundResult">Round result: </p>
+    <p id="matchResult">Match result: </p>
+    <div style="margin-bottom:50px"></div>
+    
+    <h3>ALL TIME RESULTS</h3>
+    <p>List of results: </p>
+    <p id="humanScore"></p>
+    <p id="computerScore"></p>
+    <p id="humanWinPercentage"></p>
+    <p id="humanMatchScore"></p>
+    <p id="computerMatchScore"></p>
+    <p id="humanWinMatchPercentage"></p>
+    <p>percentage should approach 33%, as win, tie, loss are equally as likely</p>
+
     <script>
 
-        let computerScore = 0;
-        let humanScore = 0;
+        // SHOW MATCHES PLAYED
+        var numberOfMatches = 1;
+        showMatchesPlayed();
 
-        playGame();
-
-        // main game function
-        function playGame() {
-
-            console.log("Game commenced.")
-            
-            for (roundsPlayed = 1; roundsPlayed <= 5; roundsPlayed++) {
-                // play round
-                console.log("ROUND " + roundsPlayed)
-
-                // get computer choice
-                let computerChoice = getComputerChoice();
-                console.log("computer choice = " + computerChoice);
-
-                // convert computer choice to a number
-                let updatedComputerChoice = numberifiedChoice(computerChoice);
-                console.log("numberified computer choice = " + updatedComputerChoice);
-
-                // get human choice
-                let humanChoice = getHumanChoice();
-                console.log("human choice = " + humanChoice);
-
-                // convert human choice to a number
-                let updatedHumanChoice = numberifiedChoice(humanChoice);
-                console.log("numberified human choice = " + updatedHumanChoice);
-
-                // compare choices
-                let result = choiceVchoice(updatedComputerChoice, updatedHumanChoice);
-
-                scoreTracker(result);
-                console.log('Computer Score: ' + computerScore);
-                console.log('Human Score: ' + humanScore);
-
-            }
-
-            console.log("Game")
-        
+        function showMatchesPlayed() {
+            document.getElementById("matchesPlayed").textContent = "MATCH #" + numberOfMatches;
         }
+
+        // SHOW ROUNDS PLAYED
+        var numberOfRounds = 1;
+        showRoundsPlayed();
+
+        function showRoundsPlayed() {
+            document.getElementById("roundsPlayed").textContent = "ROUND #" + numberOfRounds;
+        }
+
+        // SHOW SCORES
+        var humanScore = 0;
+        var computerScore = 0;
+        var percentageHumanWins = humanScore / numberOfRounds;
+        var humanMatchScore = 0;
+        var computerMatchScore = 0;
+        var percentageHumanMatchWins = humanMatchScore / numberOfMatches;
+        updateComputerScore();
+        updateHumanScore();
+        updateHumanWinPercentage();
+        updateComputerMatchScore();
+        updateHumanMatchScore();
+        updateHumanWinMatchPercentage();
+
+        function updateComputerScore() {
+            document.getElementById("computerScore").textContent = "Computer Rounds Won: " + computerScore;
+        }
+        function updateHumanScore() {
+            document.getElementById("humanScore").textContent = "Human Rounds Won: " + humanScore;
+        }
+        function updateHumanWinPercentage() {
+            let percentageHumanWins = ((humanScore / ((numberOfRounds - 1) + (numberOfMatches - 1)*5) * 100)).toFixed(0);
+            document.getElementById("humanWinPercentage").textContent = "Human round win percentage: " + percentageHumanWins + "%";
+        }
+        function updateComputerMatchScore() {
+            document.getElementById("computerMatchScore").textContent = "Computer Matches Won: " + computerMatchScore;
+        }
+        function updateHumanMatchScore() {
+            document.getElementById("humanMatchScore").textContent = "Human Matches Won: " + humanMatchScore;
+        }
+        function updateHumanWinMatchPercentage() {
+            if (numberOfMatches <= 1) {
+                document.getElementById("humanWinMatchPercentage").textContent =
+                    "Human match win percentage: 0%";
+                return;
+            }
+            let percentage = ((humanMatchScore / (numberOfMatches)) * 100).toFixed(0);
+
+            document.getElementById("humanWinMatchPercentage").textContent =
+                "Human match win percentage: " + percentage + "%";
+        }
+
+        // READ BUTTON INPUT
+        // 1. reference button
+        const rockButton = document.getElementById("selectRockButton");
+        const paperButton = document.getElementById("selectPaperButton");
+        const scissorsButton = document.getElementById("selectScissorsButton");
+
+        // 2. add listener to button 
+        rockButton.addEventListener("click", rockClicked);
+        paperButton.addEventListener("click", paperClicked);
+        scissorsButton.addEventListener("click", scissorsClicked);
+
+        // 3. function when clicked
+        function rockClicked(event) {
+            // 4. commence round with player selection
+            playRound(event);
+        }
+
+        function paperClicked(event) {
+            playRound(event);
+        }
+
+        function scissorsClicked(event) {
+            playRound(event);
+        }
+
+        function playRound(event) {
+
+            // update roundsPlayed and matchedPlayed
+            if (numberOfRounds < 5) {
+                numberOfRounds++;
+            } else {
+                numberOfRounds = 1;
+                numberOfMatches++;
+            }
+            showRoundsPlayed();
+            showMatchesPlayed();
+
+            console.log("Round commenced.");
+            // get humanChoice
+            let humanChoice = event.target.textContent;
+            console.log("human choice is " + humanChoice);
+
+            // get computer choice (and highlight)
+            let computerChoice = getComputerChoice();
+            console.log("computer choice is " + computerChoice);
+
+            // convert human choice
+            let updatedHumanChoice = numberifiedChoice(humanChoice);
+            console.log("numberified human choice = " + updatedHumanChoice);
+            highlightHumanChoice(updatedHumanChoice);
+
+            // convert robot choice
+            let updatedComputerChoice = numberifiedChoice(computerChoice);
+            console.log("numberified computer choice = " + updatedComputerChoice);
+            highlightComputerChoice(updatedComputerChoice);
+
+            // compare results
+            let result = choiceVchoice(updatedComputerChoice, updatedHumanChoice);
+
+            // track scores
+            scoreTracker(result);
+            console.log('Computer Score: ' + computerScore);
+            console.log('Human Score: ' + humanScore);
+
+        }
+
+
+
+        // GET COMPUTER CHOICE
 
         function getComputerChoice() {
             let choice = Math.floor(Math.random()*3) + 1;
@@ -62,12 +191,7 @@
             }
         }
 
-        function getHumanChoice() {
-            let choice = prompt("scissors, paper, or rock?");
-            console.log(choice);
-            return choice;
-        }
-
+        // NUMBERFY CHOICE
         function numberifiedChoice(choice) {
             let x = choice.toLowerCase();
             let choiceAsNumber;
@@ -81,11 +205,12 @@
             return choiceAsNumber
         }
 
+
+        // CHOICE V CHOICE
         function choiceVchoice(computerChoice, humanChoice) {
             // 0 means tie
             // 1 means computer wins
             // 2 means human wins
-
 
             if (computerChoice == humanChoice) {
                 console.log("result is a tie");
@@ -105,19 +230,84 @@
             }
         }
 
+        let humanMatchesWon = 0;
+        let computerMatchesWon = 0;
+
+        // SCORE TRACKER
         function scoreTracker(result) {
             if (result == 0) {
                 console.log("Tie");
+                showRoundResult("Tie");
             } else if (result == 1) {
                 console.log("Computer Wins +1")
                 computerScore += 1;
+                updateComputerScore();
+                showRoundResult("Computer Wins");
             } else if (result == 2) {
                 console.log("Human Wins +1");
                 humanScore += 1;
+                updateHumanScore();
+                showRoundResult("Human Wins")
+            }
+            updateHumanWinPercentage();
+
+            if (numberOfRounds == 5) {
+                if (humanScore > computerScore) {
+                    humanMatchScore++;
+                    updateMatchResult(0);
+                    updateHumanMatchScore();
+                    updateHumanWinMatchPercentage();
+                } else if (computerScore > humanScore) {
+                    computerMatchScore++;
+                    updateMatchResult(1);
+                    updateComputerMatchScore();
+                    updateHumanWinMatchPercentage();
+                } else {
+                    updateMatchResult(2);
+                    updateHumanWinMatchPercentage();
+                }
+            } else {
+                updateMatchResult(3);
             }
         }
+
+        function updateMatchResult(num) {
+            if (num == 0) {
+                text = "Human Wins";
+            } else if (num == 1) {
+                text = "Computer Wins";
+            } else if (num == 2) {
+                text = "Tie";
+            } else {
+                text = "Match ongoing, no result";
+            }
+            document.getElementById("matchResult").textContent = "Match result: " + text;
+        }
+
+        // ROUND RESULT
+        function showRoundResult(result) {
+            document.getElementById("roundResult").textContent = "Round result: " + result;
+            document.getElementById("humanScore").textContent = "Human Rounds Won: " + humanScore;
+        }
+
+        // HIGHLIGHT COMPUTER CHOICE
+        function highlightComputerChoice(choice) {
+            for (let i = 0; i < 3; i++) {
+                document.getElementsByClassName("computerBrick")[i].style.backgroundColor = "whitesmoke";
+            }
+            document.getElementsByClassName("computerBrick")[choice - 1].style.backgroundColor = "red";
+        }
+
+        // HIGHLIGHT HUMAN CHOICE
+        function highlightHumanChoice(choice) {
+            for (let i = 0; i < 3; i++) {
+                document.getElementsByClassName("humanBrick")[i].style.backgroundColor = "whitesmoke";
+            }
+            document.getElementsByClassName("humanBrick")[choice - 1].style.backgroundColor = "red";
+        }
+        
         
     </script>
 </body>
-    <p>rock paper scissors game</p>
+   
 </html>
